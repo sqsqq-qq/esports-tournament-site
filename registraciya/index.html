@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Без мигания: прячем страницу до загрузки стилей; при переходе с сайта сразу лаймовый экран -->
+  <style>html{background:#0a0b0d}body{visibility:hidden}html.nav-in::after{content:"";position:fixed;inset:0;z-index:60;background:#c8f53b}</style>
+  <script>try{if(sessionStorage.getItem("kl-nav")==="1"){document.documentElement.classList.add("nav-in");setTimeout(function(){document.documentElement.classList.remove("nav-in")},3000)}}catch(e){}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Регистрация команды — Arena CUP</title>
+  <meta name="description" content="Подай заявку команды или игрока на турниры студенческой киберспортивной лиги CUP." />
+  <meta name="theme-color" content="#0a0b0d" />
+  
+  
+  
+  
+</head>
+<body data-page="registraciya">
+  <main>
+    <section class="phero">
+      <p class="phero__crumb mono"><a href="/">Главная</a> / Регистрация</p>
+      <h1 class="phero__title" data-chars>Собери состав<br />и подай заявку</h1>
+      <p class="phero__lead" data-lines>Заявку подаёт капитан. Нет полной команды? Подай заявку одному или неполной группой из 2–4 человек — поможем собрать состав.</p>
+    </section>
+
+    <!-- Турнир, на который сейчас идёт регистрация (из src/tournaments.json) -->
+    <section class="soon soon--reg" data-soon hidden></section>
+
+    <section class="reg">
+      <ol class="reg__big">
+        <li><span>1</span><p>Выбери турнир с открытой регистрацией</p></li>
+        <li><span>2</span><p>Введи название команды в форме</p></li>
+        <li><span>3</span><p>Проверь заявку. В демоверсии данные не отправляются</p></li>
+      </ol>
+
+      <a class="formcard" data-form-link href="#">
+        <span class="formcard__mark" data-logo data-dark></span>
+        <span class="mono">Заявка — 2 минуты · Демо без отправки</span>
+        <span class="formcard__title">Подать<br />заявку</span>
+        <span class="formcard__arrow">↗</span>
+      </a>
+    </section>
+
+    <section class="next">
+      <a class="next__link" href="/reglament/">
+        <span class="mono">Перед заявкой</span>
+        <span class="next__title">Прочитай<br />регламент</span>
+        <span class="next__arrow">→</span>
+      </a>
+    </section>
+  </main>
+  <script type="module" src="/src/pages/registraciya.js"></script>
+<dialog id="entry" style="margin:auto;background:#17191d;color:white;padding:2rem;border:1px solid #444;border-radius:12px">
+<form method="dialog" style="display:grid;gap:1rem"><strong>Демонстрационная заявка</strong><input style="background:white;color:black;padding:12px" placeholder="Название команды" required maxlength="32"><button class="btn">Проверить заявку</button><button type="button" onclick="this.closest('dialog').close()">Закрыть</button><p role="status">Данные никуда не отправляются.</p></form></dialog>
+<script>document.querySelector('#entry form').onsubmit=e=>{e.preventDefault();e.target.querySelector('p').textContent='Заявка проверена. Данные не отправлены.'}</script></body>
+</html>
+

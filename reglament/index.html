@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Без мигания: прячем страницу до загрузки стилей; при переходе с сайта сразу лаймовый экран -->
+  <style>html{background:#0a0b0d}body{visibility:hidden}html.nav-in::after{content:"";position:fixed;inset:0;z-index:60;background:#c8f53b}</style>
+  <script>try{if(sessionStorage.getItem("kl-nav")==="1"){document.documentElement.classList.add("nav-in");setTimeout(function(){document.documentElement.classList.remove("nav-in")},3000)}}catch(e){}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Регламент CS2 и вопросы — Arena CUP</title>
+  <meta name="description" content="Регламент турниров по Counter-Strike 2 Студенческой киберспортивной лиги CUP и ответы на частые вопросы." />
+  <meta name="theme-color" content="#0a0b0d" />
+  
+  
+  
+  
+</head>
+<body data-page="reglament">
+  <main>
+    <section class="phero">
+      <p class="phero__crumb mono"><a href="/">Главная</a> / Регламент</p>
+      <h1 class="phero__title" data-chars>Регламент<br />и вопросы</h1>
+      <p class="phero__lead" data-lines>Правила всех турниров Лиги по Counter-Strike 2. Сначала — главное коротко, ниже — полный текст по разделам и ответы на частые вопросы.</p>
+    </section>
+
+    <section class="rules">
+      <div class="tabs mono" role="tablist">
+        <button class="is-on" data-tab="rules">Регламент CS2</button>
+        <button data-tab="faq">Частые вопросы</button>
+        <i class="tabs__pill"></i>
+      </div>
+
+      <div class="rules__panel" data-panel="rules">
+        <p class="label mono">Главное коротко</p>
+        <ul class="keys">
+<li><b>Команды 5×5</b><p>Пять основных игроков и один запасной.</p></li>
+          <li><b>Bo3 · MR12</b><p>Все матчи до двух побед на картах. Карты — через вето капитанов, при 12:12 — овертаймы.</p></li>
+          <li><b>15 минут</b><p>Опоздание больше — техническое поражение. Перенос матча — только заранее и через организатора.</p></li>
+          <li><b>Играем честно</b><p>Читы, макросы и баги — дисквалификация всей команды. За оскорбления — предупреждение, за повтор — отстранение.</p></li>
+        </ul>
+
+        <div class="rules__head">
+<p class="label mono">Правила демотурнира</p>
+
+        </div>
+        <div class="acc acc--rules">
+<details><summary><span class="acc__n mono">01</span><span class="acc__t">Состав</span></summary><div><p>Перед началом подтвердите состав из пяти человек. Замена возможна между картами.</p></div></details>
+<details><summary><span class="acc__n mono">02</span><span class="acc__t">Матч</span></summary><div><p>Побеждает команда, выигравшая две карты. Капитаны подтверждают результат после каждой карты.</p></div></details>
+<details><summary><span class="acc__n mono">03</span><span class="acc__t">Опоздание</span></summary><div><p>После 15 минут ожидания судья может засчитать техническое поражение.</p></div></details>
+<details><summary><span class="acc__n mono">04</span><span class="acc__t">Споры</span></summary><div><p>При споре сохраните запись раунда и обратитесь к судье до начала следующей карты.</p></div></details>
+        </div>
+      </div>
+
+      <div class="acc" data-panel="faq" hidden>
+        <details><summary><span class="acc__t">Как подать заявку?</span></summary><div><p>Это демонстрация. Форма проверяет название команды без отправки данных.</p></div></details>
+<details><summary><span class="acc__t">Где посмотреть итоги?</span></summary><div><p>Откройте завершённый матч в календаре турниров.</p></div></details>
+      </div>
+    </section>
+
+    <section class="next">
+      <a class="next__link" href="/registraciya/">
+        <span class="mono">Всё понятно?</span>
+        <span class="next__title">Подать<br />заявку</span>
+        <span class="next__arrow">→</span>
+      </a>
+    </section>
+  </main>
+  <script type="module" src="/src/pages/reglament.js"></script>
+</body>
+</html>

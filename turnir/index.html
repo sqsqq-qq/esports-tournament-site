@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Без мигания: прячем страницу до загрузки стилей; при переходе с сайта сразу лаймовый экран -->
+  <style>html{background:#0a0b0d}body{visibility:hidden}html.nav-in::after{content:"";position:fixed;inset:0;z-index:60;background:#c8f53b}</style>
+  <script>try{if(sessionStorage.getItem("kl-nav")==="1"){document.documentElement.classList.add("nav-in");setTimeout(function(){document.documentElement.classList.remove("nav-in")},3000)}}catch(e){}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Турнир — Arena CUP</title>
+  <meta name="description" content="Турнир студенческой киберспортивной лиги CUP: итоги и фото." />
+  <meta name="theme-color" content="#0a0b0d" />
+  
+  
+  
+  
+</head>
+<!-- Одна страница на все турниры: какой показать — берётся из адреса /turnir/?id=...
+     Данные — src/tournaments.json. Итоги (results) и фото (photos) тоже берутся оттуда; если их нет — показывается «пусто». -->
+<body data-page="turnir">
+  <main>
+    <section class="phero">
+      <p class="phero__crumb mono"><a href="/">Главная</a> / <a href="/turniry/">Турниры</a> / <span data-t="game"></span></p>
+      <h1 class="phero__title" data-chars data-t="title">Турнир</h1>
+    </section>
+
+    <section class="tours">
+      <div class="tinfo mono" data-tinfo></div>
+
+      <!-- Афиша и описание: показывается, если у турнира есть poster -->
+      <div class="tblock" data-tposter hidden></div>
+
+      <div class="tblock" data-done-only>
+        <p class="label mono">01 — Итоги</p>
+        <div data-results><div class="cal__empty"><span class="mono">// пусто</span><p>Результаты и победителей опубликуем здесь.</p></div></div>
+      </div>
+
+      <div class="tblock" data-done-only>
+        <p class="label mono">02 — Фото</p>
+        <div data-photos><div class="cal__empty"><span class="mono">// пусто</span><p>Фотографии с турнира скоро появятся.</p></div></div>
+      </div>
+    </section>
+
+    <section class="next">
+      <a class="next__link" href="/turniry/">
+        <span class="mono">Назад</span>
+        <span class="next__title">Все<br />турниры</span>
+        <span class="next__arrow">→</span>
+      </a>
+    </section>
+  </main>
+  <script type="module" src="/src/pages/turnir.js"></script>
+</body>
+</html>

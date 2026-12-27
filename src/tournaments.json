@@ -1,0 +1,25 @@
+[
+  {
+    "id": "open-cup",
+    "game": "Counter-Strike 2",
+    "title": "Arena Open",
+    "date": null,
+    "format": "5×5 · Bo3",
+    "status": "reg",
+    "poster": "/cup.svg",
+    "about": "Открытый командный турнир. Все данные демонстрационные."
+  },
+  {
+    "id": "solo",
+    "game": "Футбол",
+    "title": "Solo Cup",
+    "date": "2025-09-10",
+    "format": "1×1",
+    "status": "done",
+    "results": [
+      "Orbit",
+      "Volt",
+      "Pixel"
+    ]
+  }
+]

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Без мигания: прячем страницу до загрузки стилей; при переходе с сайта сразу лаймовый экран -->
+  <style>html{background:#0a0b0d}body{visibility:hidden}html.nav-in::after{content:"";position:fixed;inset:0;z-index:60;background:#c8f53b}</style>
+  <script>try{if(sessionStorage.getItem("kl-nav")==="1"){document.documentElement.classList.add("nav-in");setTimeout(function(){document.documentElement.classList.remove("nav-in")},3000)}}catch(e){}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arena CUP — студенческая киберспортивная лига · Демо</title>
+  <meta name="description" content="Студенческая киберспортивная лига CUP. Турниры, команды и тренировки для студентов онлайн." />
+  <meta name="theme-color" content="#0a0b0d" />
+  
+  
+  
+  
+</head>
+<body data-page="home">
+  <main>
+    <section class="hero">
+      <div class="hero__lockup">
+        <div class="hero__logo" data-logo data-hero></div>
+        <div class="hero__words">
+          <h1 class="hero__title" aria-label="Arena CUP"><span class="hero__line">ARENA</span> <span class="hero__line">CUP</span></h1>
+          <p class="hero__sub mono">Студенческая киберспортивная лига · Демо</p>
+        </div>
+      </div>
+      <div class="hero__actions">
+        <a class="btn" href="/registraciya/">Зарегистрировать команду</a>
+        <a class="btn btn--ghost" href="/turniry/">Календарь турниров</a>
+      </div>
+      <div class="hero__foot mono">
+        <span>CUP</span>
+        <span class="hero__scroll">Листай ↓</span>
+        <span>Демо-сезон</span>
+      </div>
+    </section>
+
+    <div class="band" aria-hidden="true">
+      <div class="band__track">
+        <!-- две одинаковые половины (каждая — список дважды), чтобы лента шла без разрыва на широких экранах -->
+        <span>Турниры</span><i></i><span>Команды</span><i></i><span>Тренировки</span><i></i><span>Межвузовские матчи</span><i></i>
+        <span>Турниры</span><i></i><span>Команды</span><i></i><span>Тренировки</span><i></i><span>Межвузовские матчи</span><i></i>
+        <span>Турниры</span><i></i><span>Команды</span><i></i><span>Тренировки</span><i></i><span>Межвузовские матчи</span><i></i>
+        <span>Турниры</span><i></i><span>Команды</span><i></i><span>Тренировки</span><i></i><span>Межвузовские матчи</span><i></i>
+      </div>
+    </div>
+
+    <!-- Ближайший турнир с афишей: заполняется из src/tournaments.json (первый со статусом «Регистрация» или «Скоро» и с полем poster) -->
+    <section class="soon" data-soon hidden></section>
+
+    <section class="about">
+      <p class="label mono">01 — О лиге</p>
+      <p class="about__text" data-words>
+        Здесь встречаются те, кто играет всерьёз, и тех, кто только хочет начать. Свои турниры, команды и тренировки, а ещё место, где за тебя болеет весь универ.
+      </p>
+    </section>
+
+    <section class="games">
+      <p class="label mono">02 — Дисциплины</p>
+      <ul class="games__list" data-up>
+        <li><span class="mono">01</span><b>Counter-Strike 2</b><em class="mono">5×5</em></li>
+        <li><span class="mono">02</span><b>FIFA 27</b><em class="mono">1×1</em></li>
+        <li class="is-tba"><span class="mono">03</span><b>Скоро</b><em class="mono"></em></li>
+        <li class="is-tba"><span class="mono">04</span><b>Скоро</b><em class="mono"></em></li>
+      </ul>
+    </section>
+
+    <section class="tiles-sec">
+      <p class="label mono">03 — Разделы</p>
+      <div class="tiles" data-up>
+        <a class="tile" href="/turniry/">
+          <span class="mono">/01</span>
+          <h3>Турниры</h3>
+          <p>Календарь, статусы и регистрация на ближайшие игры.</p>
+          <i class="tile__arrow">→</i>
+        </a>
+        <a class="tile" href="/registraciya/">
+          <span class="mono">/02</span>
+          <h3>Регистрация</h3>
+          <p>Собери состав и подай заявку за пару минут.</p>
+          <i class="tile__arrow">→</i>
+        </a>
+        <a class="tile" href="/reglament/">
+          <span class="mono">/03</span>
+          <h3>Регламент</h3>
+          <p>Состав, замены, неявки, споры. И частые вопросы.</p>
+          <i class="tile__arrow">→</i>
+        </a>
+      </div>
+    </section>
+
+    <section class="cta">
+      <a class="cta__link" data-calendar href="#">
+        <span class="cta__mark" data-logo data-dark></span>
+        <span class="cta__text">СМОТРЕТЬ<br />ТУРНИРЫ</span>
+        <span class="cta__arrow">→</span>
+      </a>
+    </section>
+  </main>
+  <script type="module" src="/src/pages/home.js"></script>
+</body>
+</html>
+

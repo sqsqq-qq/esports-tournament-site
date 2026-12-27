@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Без мигания: прячем страницу до загрузки стилей; при переходе с сайта сразу лаймовый экран -->
+  <style>html{background:#0a0b0d}body{visibility:hidden}html.nav-in::after{content:"";position:fixed;inset:0;z-index:60;background:#c8f53b}</style>
+  <script>try{if(sessionStorage.getItem("kl-nav")==="1"){document.documentElement.classList.add("nav-in");setTimeout(function(){document.documentElement.classList.remove("nav-in")},3000)}}catch(e){}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Турниры — Arena CUP</title>
+  <meta name="description" content="Календарь турниров студенческой киберспортивной лиги CUP онлайн." />
+  <meta name="theme-color" content="#0a0b0d" />
+  
+  
+  
+  
+</head>
+<body data-page="turniry">
+  <main>
+    <section class="phero">
+      <p class="phero__crumb mono"><a href="/">Главная</a> / Турниры</p>
+      <h1 class="phero__title" data-chars>Календарь<br />турниров</h1>
+      <p class="phero__lead" data-lines>Все турниры лиги в одном месте: что идёт сейчас, куда открыта регистрация и чем закончились прошлые игры.</p>
+    </section>
+
+    <section class="tours">
+      <div class="filters mono" role="tablist">
+        <button class="is-on" data-f="all">Все</button>
+        <button data-f="reg">Регистрация</button>
+        <button data-f="soon">Скоро</button>
+        <button data-f="live">Идёт</button>
+        <button data-f="done">Завершён</button>
+        <i class="filters__pill"></i>
+      </div>
+      <ul class="cal" data-cal></ul>
+    </section>
+
+    <section class="next">
+      <a class="next__link" href="/registraciya/">
+        <span class="mono">Дальше</span>
+        <span class="next__title">Регистрация<br />команды</span>
+        <span class="next__arrow">→</span>
+      </a>
+    </section>
+  </main>
+  <script type="module" src="/src/pages/turniry.js"></script>
+</body>
+</html>
